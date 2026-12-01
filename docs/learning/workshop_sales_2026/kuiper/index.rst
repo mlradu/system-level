@@ -15,8 +15,39 @@ Hardware Setup
 -------------------------------------------------------------------------------
 
 
-Ensure you have the following hardware available:
+Ensure you have the following hardware setup available:
 
+**Workstation: Raspberry Pi 5**
+
+| 1 x Raspberry Pi 5
+| 1 x SD card
+| 1 x Power cable (USB-C)
+| 1 x HDMI cable (micro-HDMI to HDMI)
+| 1 x Mouse and keyboard dongle
+| 1 x Ethernet cable
+| 1 x Multi adapter (USB hub with SD card reader)
+
+.. figure:: pi5.png
+   :alt: Raspberry Pi 5 workstation setup
+   :width: 600
+   :align: center
+
+   Raspberry Pi 5 workstation setup
+
+**Target: Cora Z7S with ADXL355**
+
+| 1 x Digilent Cora Z7S board
+| 1 x ADXL355 accelerometer (attached via PMOD)
+| 1 x SD card
+| 1 x Power cable (USB)
+| 1 x Ethernet cable
+
+.. figure:: cora.png
+   :alt: Cora Z7S with ADXL355 target setup
+   :width: 600
+   :align: center
+
+   Cora Z7S with ADXL355 target setup
 
 Exercise 1: Generate a DTB with Analog Attach
 -------------------------------------------------------------------------------
@@ -31,195 +62,174 @@ Steps
 Exercise 2: Build a Kuiper Image using Kuiper Imager
 -------------------------------------------------------------------------------
 
-In this exercise, you will use Kuiper Imager to build a custom Kuiper image.
+Kuiper Imager can customize a basic Kuiper image by installing only the features
+you need, without building from scratch. In this exercise, you will use it to
+build a custom image for CoraZ7S workshop exercise.
 
 Steps
 ~~~~~
 
-Using a basic Kuiper image and the Kuiper Imager tool, you can obtain a custom
-Kuiper image, tailored to your needs. You can install only a selected few of the
-features found in the full image. You can even run a personalized script to
-prepare your environment for your desired activities.
+#. Open Kuiper Imager from the Application menu in the top-right corner of the
+   screen.
 
-Let's open Kuiper Imager first! You can find it in the Application menu in the
-top right corner of your screen.
+   .. figure:: 2.1.png
+      :alt: Opening Kuiper Imager from the Application menu
+      :width: 600
+      :align: center
 
-Take a moment to understand the layout the Kuiper Imager.
+      Kuiper Imager in the Application menu under Accessories.
 
-By clicking the "Download release" button you will enter the Release Menu where
-you can find the release variants that were presented in the introduction.
+#. Click the **Download release** button to open the Release Menu. This menu
+   lists the available release variants. For this workshop, the image has already
+   been downloaded.
 
-In the future, you can use this menu to automatically download the release image
-you need. For the scope of this workshop, we already downloaded one for you :D.
+   .. figure:: 2.2.png
+      :alt: Kuiper Imager Release Menu
+      :width: 600
+      :align: center
 
-Let's close the Release Menu.
+      Release Menu showing available Kuiper image variants.
 
-You can find the arm32 basic Kuiper image at the following path:
+#. Close the Release Menu.
 
-.. code-block:: bash
+#. Click on **Choose file** and select the basic Kuiper image located at:
 
-  /home/analog/image_kuiper_32_basic_2026.1.0.img
+   .. code-block:: bash
 
-This image is obtained by downloading the 2026.1.0 32 basic Kuiper release image
-and unzipping the artifact.
+     /home/analog/datax-kuiper-workshop/image_kuiper_32_basic_2026.1.0.img
 
-Now let's select the basic Kuiper image that we want to customize.
+   This image was downloaded before the workshop for timing purposes.
 
-<basic_image_selcted_image>
+#. Click the **Customize** button to open the Customization Menu. Select the
+   **libiio** feature.
 
-Clicking the "Customize" button should open the Customization Menu.
+   .. figure:: 2.3.png
+      :alt: Kuiper Imager Customization Menu with libiio selected
+      :width: 600
+      :align: center
 
-<customization_menu_image>
+      Customization Menu with the libiio feature selected.
 
-Now let's start the custom Kuiper build by pressing the button:
+#. Click the **Customize** button to start the custom image build and enter password **analog**.
 
-We got the custom image with only the libiio feature installed in just a few
-minutes. If we were to build it from scratch using the other methods presented,
-it would have taken at least 20 minutes.
+#. Wait for the build to complete (< 1 min).
 
-We can close the Customization Menu.
+#. Click **Done** to close the customization menu. The custom image is built in place and can be
+   found at the same path:
 
-The custom build is being done in place, so we can find the created image at the
-same path:
+   .. code-block:: bash
 
-.. code-block:: bash
-
-  /home/analog/image_kuiper_32_basic_2026.1.0.img
+     /home/analog/datax-kuiper-workshop/image_kuiper_32_basic_2026.1.0.img
 
 Exercise 3: Flash Kuiper on SD Card using Kuiper Imager
 -------------------------------------------------------------------------------
 
-In this exercise, you will flash the Kuiper image onto an SD card using
-Kuiper Imager.
+In this exercise, you will flash the custom Kuiper image built in Exercise 2
+onto an SD card using Kuiper Imager.
 
 Steps
 ~~~~~
 
-After making sure we have the custom image we just created selected as the
-input and that we have the SD card (/dev/sda) selected as the target drive,
-we can proceed with the flash.
+#. Verify that the custom image from Exercise 2 is selected as the input file.
 
-<image_with_flash_setup>
+   .. figure:: 3.1.png
+      :alt: Kuiper Imager with the custom image selected
+      :width: 600
+      :align: center
 
-It is VERY important here to unselect the "Verify after writing" checkbox.
-Usually, it is recommended to leave it checked in order to catch any card
-writing errors. But for this time-constrained workshop we will skip the Verify.
+      Kuiper Imager with the custom image selected and ready to flash.
 
-<image_with_deselcted_verify>
+#. Take the SD card from the Cora Z7S, insert it into the multi adapter and
+   connect it to the Raspberry Pi. Select the SD card as the target drive.
 
-The flash is going to take around 10 minutes because of the hardware speed
-limitations :(.
+   .. figure:: 3.2.png
+      :alt: Kuiper Imager with SD card selected as target drive
+      :width: 600
+      :align: center
 
-But, let's take this time to
+      Kuiper Imager with the SD card selected as the target drive.
 
- - Reflect on the (short) journey to a custom image just for us
- - Check out the Kuiper and Kuiper Imager documentations
- - Talk to our colleagues about Kuiper :D
- - Ask the presenters any possbile questions we might have
+#. Uncheck the **Verify after writing** checkbox.
 
-Amazing! We have our very own tailored Kuiper image written on the SD card.
+   .. note::
 
-Make sure to not remove the SD card from the adapter yet! We will need it
-attached for the following exercise.
+      Normally, leaving "Verify after writing" enabled is recommended to catch
+      write errors. It is disabled here only to save time during the workshop.
+
+#. Click the **Flash** button to begin writing the image to the SD card and then write again the password.
+
+#. Wait for the flash to complete. This takes approximately 10 minutes due to
+   hardware speed limitations.
+
+#. Once the flash is complete, do **not** remove the SD card from the adapter.
+   It is needed for Exercise 4.
 
 Exercise 4: Configure Boot Partition using Kuiper Imager
 -------------------------------------------------------------------------------
 
-In this exercise, you will configure the boot partition using Kuiper Imager.
+The custom Kuiper image is now on the SD card, but it is configured to boot on a
+Raspberry Pi by default. To boot on a Cora Z7S (Zynq) with the ADXL355, three
+things must be placed on the boot partition:
+
+- A **Linux kernel** and generic platform files — provided by
+  selecting an existing Cora Z7S project in Kuiper Imager.
+- The **device tree** generated in Exercise 1 — describes the ADXL355 attached
+  to the board.
+- A matching **BOOT.BIN** — prepared beforehand for this setup.
+
+Kuiper Imager handles both steps: first select the platform project for the
+kernel and generic files, then point it to the custom local files.
 
 Steps
 ~~~~~
 
-The custom Kuiper image is written on the card, and it would be ready to boot,
-if the target would be a Raspberry Pi. But, we want to boot a CoraZ7S zynq
-right now.
+#. In Kuiper Imager, click **Configure projects** in the Storage section to open
+   the Configuration Menu.
 
-The 32 basic image comes pre-packaged with boot files for this platform, and for
-many others. We only need to configure them.
+   .. figure:: 4.1.png
+      :alt: Kuiper Imager Configure card dialog with project table
+      :width: 600
+      :align: center
 
-Let's open the Configuration Menu by clicking on the "Configure" button in the
-drive space.
+      Configure card dialog showing available projects by platform.
 
-<image_configure_button>
+#. From the project table, select any project targeting the **coraz7s** board.
+   This provides the Linux kernel and uEnv.txt files for the Cora Z7S
+   platform.
 
-Now you should see a list of all the projects whose boot files are integrated
-in the Kuiper image.
+   .. figure:: 4.2.png
+      :alt: Configure card dialog with a coraz7s project selected
+      :width: 600
+      :align: center
 
-Let's select one for platform "coraz7s" and click the "Apply" button.
+      Selecting a coraz7s project from the project table.
 
-<image with cora-z7 project selected>
+#. Click **Local files**.
 
-Now, the SD card is ready to power the CoraZ7S board in front of you.
-After safely ejecting it let's take it out of the SD card adapter.
+#. Select the device tree generated in Exercise 1 and the custom ``BOOT.BIN``
+   located at:
 
-<safe_eject_photo>
+   .. code-block:: bash
 
-Let's insert it in the Cora board, power it on and wait for it to boot.
+     /home/analog/datax-kuiper-workshop/
 
-<cora boot instructions and connect and images>
+   .. figure:: 4.3.png
+      :alt: File picker with BOOT.BIN and devicetree.dtb selected
+      :width: 600
+      :align: center
 
-With the following command we can see all the iio devices on the target board.
+      Selecting BOOT.BIN and devicetree.dtb from the datax-kuiper-workshop directory.
 
-.. code-block:: bash
+#. Click **Open**, then click **Apply**, and then **Done** to write the configuration to the SD
+   card.
 
-  iio_info
+#. Click **Safe eject** to safely eject the SD card from the workstation.
 
-Take a minute and check for the ADXL355 that is attached to the Cora board.
-Can you find it?
+#. Remove the SD card from the adapter and insert it into the Cora Z7S board, and then connect the power cable to the Raspberry Pi.
 
-Of course we cannot find it! We didn't add the devicetree we generated during
-Exercise 1 on the SD card :(.
+#. Connect to the Cora Z7S board to the Raspberry Pi and confirm it is booting.
 
-There is a difference between configuring the standard projects that come
-included in the release image, like the one we selected at configure time, and
-custom boot files we create ourselves, like the one we just created using Analog
-Attach.
-
-Let's turn down the Cora board for now:
-
-.. code-block:: bash
-
-  sudo poweroff
-
-And take out the SD card out of the Cora board. Then, insert it back into the
-SD card adapter connected to the Raspberry Pi 5 workstation.
-
-Let's reopen the Configuration Menu of Kuiper Imager. And click "Local files":
-
-<image with configuration menu>
-
-We need to select the devicetree built during Exercise 1 and the custom BOOT.bin
-we prepared beforehand.
-
-<image with local files: devicetree and bootbin configured>
-
-Let's click the "Configure" button, once again.
-
-<image with configuration menu>
-
-And now the SD card is prepared for the CoraZ7S - ADXL355 setup in front of you.
-
-Let's safely reject the SD card.
-
-<desktop_safe_reject_image>
-
-And we can remove the SD card from the adapter. Then, insert in back into the
-target Cora. We can power it on and press the "RST" button on the board.
-
-<cora board photo>
-
-Let's connect to the Cora again:
-
-<connect commands (picocom or ssh)>
-
-And if we check for the ADXL355 one more time:
-
-.. code-block:: bash
-
-  iio_info
-
-We should be able to find it. In the next exercise we will put our hand-build
-setup to test.
+   .. TODO: Add connection instructions — picocom or ssh command.
 
 Exercise 5: Running an Example
 -------------------------------------------------------------------------------
