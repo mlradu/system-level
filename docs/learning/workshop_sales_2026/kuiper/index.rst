@@ -400,7 +400,9 @@ Steps
 
 #. Connect to the Cora Z7S board to the Raspberry Pi and confirm it is booting.
 
-   .. TODO: Add connection instructions — picocom or ssh command.
+   .. code-block:: bash
+
+      ssh analog@analog.local
 
 Exercise 5: Running an Example
 -------------------------------------------------------------------------------
@@ -410,3 +412,26 @@ In this exercise, you will run an example to verify the setup.
 Steps
 ~~~~~
 
+#. Check ADXL355 connection using `iio_info`. Note that this command is run on the Cora board, since you are connected to it from the last exercise.
+
+   .. code-block:: bash
+
+      iio_info
+
+#. Exit the ssh connection.
+
+   .. code-block:: bash
+
+      exit
+
+#. Run the `iio_info` command once again, this time from the RPi5 Workstation. You should see the same ADXL355 data.
+
+   .. code-block:: bash
+
+      iio_info -u ip:analog.local
+
+#. Run Tilt Maze game.
+
+   .. code-block:: bash
+
+      python3 /home/analog/tilt_maze/game.py --fullscreen
