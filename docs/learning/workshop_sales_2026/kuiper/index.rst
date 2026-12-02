@@ -58,6 +58,66 @@ Analog Attach.
 Option 1: Using agentic AI
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+1. Open a terminal. By default, a new terminal session opens in your user's (`analog`)
+   home directory. In here, create a new directory for the Analog Attach project
+   and navigate to it, by running the following commands:
+
+   .. code-block:: bash
+
+     mkdir attach-agent-proj
+     cd attach-agent-proj
+
+2. Run the following commands to install the Analog Attach Claude Code Skill:
+
+   .. code-block:: bash
+
+      analog-attach config backend linux
+      analog-attach skill install analog-attach-linux
+
+   You should see the following message:
+
+   .. image:: aattach_agent/1_install_skill.png
+
+3. Open a new Claude Code session, by running:
+
+   .. code-block:: bash
+
+      claude
+
+   You should be greeted by the Claude Code first-time setup wizard. Press Enter to continue.
+
+   .. image:: aattach_agent/2_claude_setup.png
+
+4. Log in with your Claude Code Enterprise Account. Select the first login option,
+   "Claude account with subscription", and press Enter. Follow the login steps using
+   your analog.com email address.
+
+   .. image:: aattach_agent/3_claude_login.png
+
+5. After successfully logging in, select the "Yes, I trust this folder" option and press Enter.
+
+   .. image:: aattach_agent/4_trust_folder.png
+
+   You should now see the Claude Code session interface:
+
+   .. image:: aattach_agent/5_claude_launched.png
+
+6. Enter the following prompt in the Claude Code session and press Enter:
+
+   .. code-block:: text
+
+      Using your Analog Attach skill, create a project in this folder. Connect an ADXL355 accelerometer to a Cora Z7
+      board, on the spi0 bus with chip select 0. Set the maximum SPI clock frequency to 1MHz. Build it as a full
+      device tree binary, named devicetree.dtb. The kernel source tree can be found in ~/linux and the base device
+      tree is at ~/linux/arch/arm/boot/dts/xilinx/zynq-coraz7s.dts. If there are any prerequisites needed, for Analog
+      Attach, install them. After building, give me the path to the resulting device tree binary.
+
+   Claude may ask for your permission before running some commands or installing
+   prerequisites. Review each request and approve it to let the agent continue.
+
+   If everything went well, Claude should finish by outputting the path to the
+   resulting device tree binary (``devicetree.dtb``).
+
 
 Option 2: Using the Analog Attach GUI
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
