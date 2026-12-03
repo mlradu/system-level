@@ -58,7 +58,7 @@ Analog Attach.
 Using agentic AI
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Open a terminal. By default, a new terminal session opens in your user's (`analog`)
+1. Open a terminal with CTRL + ALT + T. By default, a new terminal session opens in your user's (`analog`)
    home directory. In here, create a new directory for the Analog Attach project
    and navigate to it, by running the following commands:
 
@@ -220,7 +220,7 @@ Using agentic AI
       .. image:: aattach_gui/12_adxl_full.png
          :width: 600px
 
-      The console should inform you the build completed successfully and that `overlay.dtb`
+      The console should inform you the build completed successfully and that `devicetree.dtb`
       was built. You can ignore the warning about a duplicate unit-address for `/memory@0`,
       it comes from the base device tree.
 
@@ -327,7 +327,7 @@ Steps
       Normally, leaving "Verify after writing" enabled is recommended to catch
       write errors. It is disabled here only to save time during the workshop.
 
-#. Click the **Flash** button to begin writing the image to the SD card and then write again the password.
+#. Click the **Write** button to begin writing the image to the SD card and then write again the password.
 
 #. Wait for the flash to complete. This takes approximately 10 minutes due to
    hardware speed limitations.
@@ -374,25 +374,16 @@ Steps
       :align: center
 
       Selecting a coraz7s project from the project table.
+ 
+#. Click **Apply**.
 
 #. Click **Local files**.
 
-#. Select the device tree generated in Exercise 1 and the custom ``BOOT.BIN``
-   located at:
+#. Select the ``BOOT.BIN`` located at ``/home/analog/datax-kuiper-workshop/BOOT.BIN`` and then click **Open** and **Apply**.
 
-   .. code-block:: bash
+#. Select the ``devicetree.dtb`` generated in Exercise 1, located at ``/home/analog/attach-agent-proj/devicetree.dtb`` and then click **Open** and **Apply**.
 
-     /home/analog/datax-kuiper-workshop/
-
-   .. figure:: 4.3.png
-      :alt: File picker with BOOT.BIN and devicetree.dtb selected
-      :width: 600
-      :align: center
-
-      Selecting BOOT.BIN and devicetree.dtb from the datax-kuiper-workshop directory.
-
-#. Click **Open**, then click **Apply**, and then **Done** to write the configuration to the SD
-   card.
+#. Click **Done**.
 
 #. Click **Safe eject** to safely eject the SD card from the workstation.
 
@@ -435,3 +426,22 @@ Steps
    .. code-block:: bash
 
       python3 /home/analog/tilt_maze/game.py --fullscreen
+
+
+Cleanup
+-------------------------------------------------------------------------------
+
+After completing all exercises, log out of the Claude Code instance used in
+Exercise 1:
+
+#. Open a terminal and start a Claude Code session:
+
+   .. code-block:: bash
+
+      claude
+
+#. Log out:
+
+   .. code-block:: bash
+
+      /logout
